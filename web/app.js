@@ -612,6 +612,7 @@ async function weeklyRequest(options={}){
 async function setupWeekly(){
  const form=document.querySelector('#weekForm');if(!form)return;
  const fields=form.querySelector('fieldset'),msg=form.querySelector('[role=status]'),{recipient,weekday,enabled}=form.elements;
+ const describe=()=>{msg.textContent=enabled.checked?'Weekly email is on for '+recipient.value+'.':recipient.value?'Saved. Weekly email is off.':'No recipient saved.'};
  document.querySelector('#sampleWeek').onclick=()=>exportCompanies(true);
  document.querySelector('#downloadWeek').onclick=async e=>{
    const button=e.currentTarget;button.disabled=true;

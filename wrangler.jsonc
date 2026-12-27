@@ -12,13 +12,13 @@
       "binding": "DB",
       "database_name": "stockpilot-inventory",
       "migrations_dir": "drizzle",
-      "database_id": "9d91f601-60da-4c2b-b5c4-94e69ba6f148"
+      "database_id": "3b26eb7e-a0ae-4329-b0a1-ca9a63d104ec"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "IMAGES",
-      "id": "1a8add08320248a48f0b6548b87d8478"
+      "id": "e941a55986594e9a8c290075ba7230c3"
     }
   ]
 }
