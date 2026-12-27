@@ -1,0 +1,70 @@
+.cam-frame:after{content:"";position:absolute;inset:25% 4%;border:2px solid #fff;border-radius:9px;box-shadow:0 0 0 240px #0b182959;pointer-events:none}
+.cam-frame:before{content:"";position:absolute;inset:50% 5% auto;height:2px;background:#66f3cd;box-shadow:0 0 4px #1225;z-index:1;pointer-events:none}
+#scanBill{border-radius:12px;padding:13px;background:var(--bg);border:1px solid var(--line);min-width:0;font-size:.94rem}
+#scanBill p{font-size:.875rem;line-height:1.45;color:var(--muted);margin:4px 0 0}
+.bill-line,.bill-title,.bill-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bill-title{padding-bottom:10px;flex-wrap:wrap}
+.bill-title strong{font-size:1rem;overflow-wrap:anywhere}
+.bill-title strong:last-child{color:var(--action-ink)}
+.bill-lines{max-height:270px;overflow:auto;overscroll-behavior:auto}
+.bill-line{border-top:1px solid var(--line);padding:10px 0;break-inside:avoid}
+.bill-line>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.4}
+.bill-line>div:nth-child(2){text-align:right;max-width:44%;overflow-wrap:anywhere}
+.bill-line small,.bill-title small,.bill-foot small{display:block;font-size:.815rem;line-height:1.4;color:var(--muted);margin-top:3px}
+#scanBill button{min-height:44px;min-width:44px;padding:8px;flex:none;font-size:.88rem}
+.bill-foot{border-top:1px solid var(--line);padding-top:8px}
+#billPrint,#reviewDraft{display:none}
+#billReview{
+ width:min(96vw,480px);padding:0;max-height:94vh;max-height:94dvh;overflow:hidden;
+ background:var(--surface);color:var(--ink);font-size:.94rem;overflow-wrap:anywhere
+}
+#billReview[open]{display:flex;flex-direction:column}
+#billReview :is(.review-head,.review-end){padding:12px 14px;flex:none}
+#billReview .review-head{border-bottom:1px solid var(--line)}
+#billReview .review-head h2{font-size:1.13rem;line-height:1.3;margin:0}
+#billReview :is(small,.review-line span){display:block;margin-top:3px;color:var(--muted);font-size:.85rem;line-height:1.35}
+#billReview .review-head small{max-height:3.9em;overflow:auto}
+#billReview :is(input,button){font-size:1rem;min-height:44px;min-width:0;padding:8px}
+#billReview input[type=search]{width:100%;margin-top:10px}
+#billReview button{white-space:normal;line-height:1.25;touch-action:manipulation}
+#billReview .review-list{overflow:auto;overscroll-behavior:contain;min-height:0;padding-inline:14px}
+#billReview .review-list p{margin-block:18px}
+#billReview [hidden]{display:none}
+#billReview .review-line{padding-block:13px}
+#billReview .review-line+.review-line{border-top:1px solid var(--line)}
+#billReview :is(.review-adjust,.review-end>div){display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:9px}
+#billReview .review-adjust div{display:grid;grid-template-columns:44px 68px 44px;gap:5px}
+#billReview .review-adjust input{width:100%;text-align:center;padding-inline:3px;appearance:textfield}
+#billReview .review-adjust input::-webkit-inner-spin-button{appearance:none}
+#billReview .review-adjust button{font-size:1.25rem;padding:0}
+#billReview .review-adjust b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+#billReview .review-end{border-top:1px solid var(--line);background:var(--bg)}
+#billReview .review-end :is(button,.review-sum){font-size:.9rem;font-weight:600}
+#billReview .review-end button{flex:1 1 38%}
+#billReview .review-end .primary{flex-basis:52%}
+#billReview .review-end .review-sum{margin:0;gap:3px 10px}
+#billReview .review-sum strong{font-size:1rem;color:var(--action-ink)}
+#billReview [role=alert]:not(:empty){font-size:.88rem;color:var(--red);max-height:4em;overflow:auto;margin-top:6px}
+#billReview [aria-invalid=true]{border-color:var(--red)}
+@media(max-height:500px){
+ #billReview[open]{display:block;overflow:auto;overscroll-behavior:contain}
+ #billReview .review-list{overflow:visible}
+}
+@media(max-width:700px){
+ html[data-focused="true"] main>header,html[data-page="scan"] main #subtitle,html[data-page="scan"] #scanBtn{display:none}
+ #scanBill{padding:10px}
+ .bill-line{gap:7px;font-size:.88rem}
+ #scanBill .bill-title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}
+ #scanBill .bill-title small{overflow-wrap:anywhere;line-height:1.35}
+ #scanBill .bill-title strong:last-child{grid-column:1}
+ #scanBill #reviewDraft{display:block;grid-row:1 / span 2;grid-column:2;padding-inline:10px;white-space:normal;max-width:108px;line-height:1.3}
+ .bill-lines{max-height:33vh}
+}
+@media print{
+ body:has(>#billPrint)>*:not(#billPrint){display:none!important}
+ body:has(>#billPrint){display:block!important;overflow:visible!important;padding:0!important;background:white!important;height:auto!important}
+ body>#billPrint{display:block!important;margin:0;padding:0;width:100%}
+ #billPrint *{color:black!important}
+ #billPrint p{margin:8px 0 18px}
+ #billPrint .bill-lines{overflow:visible;max-height:none}
+}
